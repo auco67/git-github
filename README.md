@@ -1,5 +1,17 @@
 # git+github
 
+## 目次
+
+- [gitとgithub](#0)
+- [第一章　gitの使い方](#1)
+    - [Git 初期設定](#01)
+    - [Git リポジトリの作成](#02)
+    - [Git コミット](#03)
+    - [Git ブランチ](#04)
+    - [Git マージ](#05)
+
+<a id="0"></a>
+
 ## gitとgithub
 
 gitは「手元のパソコンで動かすツール（道具）」であり、githubは「それをネット上で共有・管理するWebサービス（場所）」です。
@@ -7,7 +19,11 @@ gitは「手元のパソコンで動かすツール（道具）」であり、gi
 - git：自分のパソコン内でファイルの変更履歴を記録・管理するためプログラム
 - github：Gitを使って管理しているコードや変更履歴をネット上の共有プラットフォーム保存・共有できるWebサービス
 
+<a id="1"></a>
+
 ## 第一章　gitの使い方
+
+<a id="01"></a>
 
 ### Git 初期設定
 
@@ -24,6 +40,8 @@ gitは「手元のパソコンで動かすツール（道具）」であり、gi
     ```
     PS C:\Users\user\Documents\github> mkdir git+github
     ```
+
+<a id="02"></a>
 
 ### Git リポジトリの作成
 
@@ -62,6 +80,8 @@ gitは「手元のパソコンで動かすツール（道具）」であり、gi
 
     ※`.git`フォルダには、実際にバージョン管理されているファイルの記録や変更点の記録が保存されている
 
+
+<a id="03"></a>
 
 ### Git コミット
 
@@ -213,6 +233,8 @@ gitは「手元のパソコンで動かすツール（道具）」であり、gi
 
     一つ前のバージョンにファイルが変更されていることがわかる。
 
+<a id="04"></a>
+
 ### Git ブランチ
 
 バージョン管理されたものは`master(main)`で管理される。この内容から枝分かれしたものを`ブランチ`という。大本の`master(main)`の内容はそのまま管理し、これを複製して作成したブランチ上で新しい機能を追加していく。
@@ -355,3 +377,85 @@ gitは「手元のパソコンで動かすツール（道具）」であり、gi
 
     ※`feature1`と`feature2`の追加した内容が`main`には適用されていないことが確認できる。このようにブランチを作成することによりお互いを干渉せずにバージョン管理を行うことができる。
 
+
+<a id="05"></a>
+
+### Git マージ
+
+`main`に`feature1`と`featrue2`を統合する
+
+1. `feature1`をマージする
+
+    `main`がアクティブであることを確認する
+
+    ```
+    $ git branch
+      featrue2
+      feature1
+    * main
+    ```
+
+    `feature1`を統合する
+
+    ```
+    $ git merge feature1
+    Merge made by the 'ort' strategy.
+    new_file.txt | 1 +
+    1 file changed, 1 insertion(+)
+    ```
+
+    `new_file.txt`の中身を確認する
+
+    ```
+    cat new_file.txt
+    新しく行を追加する
+    feature1で行追加
+    ```
+
+    `feature1`の変更内容が反映されていることが確認できる
+
+1. `feature2`をマージする
+
+    `feature2`を統合する
+
+    ```
+    $ git merge feature2
+    Auto-merging new_file.txt
+    CONFLICT (content): Merge conflict in new_file.txt
+    Automatic merge failed; fix conflicts and then commit the result.
+    ```
+
+    `CONFLICT`というファイルの突合が起きていることが確認できる
+
+    `new_file.txt`の中身を確認する
+
+    ```
+    cat new_file.txt
+    新しく行を追加する
+    <<<<<<< HEAD
+    feature1で行追加
+    =======
+    feature2で行追加
+    >>>>>>> featrue2
+    ```
+
+    ※`<<<<<<< HEAD`から`>>>>>>> featrue2`の間で突合している箇所を明示されているのが確認できる
+
+    `new_file.txt`を次のように修正する
+
+    new_file.txt
+    ```
+    新しく行を追加する
+    feature1で行追加
+    feature2で行追加
+    ```
+
+1. この状態でステージングに追加とリポジトリへ登録を行う
+
+    ```
+    $ git add new_file.txt
+    $ git commit -m "feature1とfeature2をマージ"
+    [main dcebaad] feature1とfeature2をマージ
+    ```
+
+    問題なく`main`に`feature1`と`feature2`を統合することができた。
