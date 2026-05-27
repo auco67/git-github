@@ -213,3 +213,145 @@ gitは「手元のパソコンで動かすツール（道具）」であり、gi
 
     一つ前のバージョンにファイルが変更されていることがわかる。
 
+### Git ブランチ
+
+バージョン管理されたものは`master(main)`で管理される。この内容から枝分かれしたものを`ブランチ`という。大本の`master(main)`の内容はそのまま管理し、これを複製して作成したブランチ上で新しい機能を追加していく。
+
+1. 存在するブランチを確認する
+
+    ```
+    $ git branch
+    * main
+    ```
+
+    ※`main`ブランチが一つあり、かつ、現在アクティブである`*`が先頭についている
+
+
+1. ブランチを作成する
+
+    ```
+    $ git branch featrue1
+    $ git branch feature2
+    ```
+
+    存在するブランチを確認する
+
+    ```
+    $ git branch
+        feature2
+        feature1
+        * main
+    ```
+
+    ※`feature1`と`feature2`いうブランチが表示される
+
+1. `feature1`のブランチに移動する
+
+    ```
+    $ git switch feature1
+    Switched to branch 'feature1'
+    ```
+
+    存在するブランチを確認する
+
+    ```
+    $ git branch
+      feature2
+    * feature1
+      main
+    ```
+
+    `feature1`がアクティブとなっている`*`が先頭についている
+
+1. この状態で`new_file.txt`に変更を加える
+
+    ```
+    $ echo "feature1で行追加" >> new_file.txt
+    ```
+
+    ファイルの中身を確認する
+
+    ```
+    $ cat new_file.txt
+    新しく行を追加する
+    feature1で行追加
+    ```
+
+    ステージングに追加する
+
+    ```
+    $ git add new_file.txt
+    warning: in the working copy of 'new_file.txt', LF will be replaced by CRLF the next time Git touches it
+    ```
+
+    リポジトリに登録する
+
+    ```
+    $ git commit -m 'add: feature1で追加'
+    [feature1 8d8a893] add: feature1で追加
+    1 file changed, 1 insertion(+)
+    ```
+
+1. `feature2`のブランチに移動する
+
+    ```
+    $ git switch feature2
+    Switched to branch 'feature2'
+    ```
+
+    存在するブランチを確認する
+
+    ```
+    $ git branch
+    * feature2
+      feature1
+      main
+    ```
+
+    `feature2`がアクティブとなっている`*`が先頭についている
+
+1. この状態で`new_file.txt`に変更を加える
+
+    ```
+    $ echo "feature2で行追加" >> new_file.txt
+    ```
+
+    ファイルの中身を確認する
+
+    ```
+    $ cat new_file.txt
+    新しく行を追加する
+    feature2で行追加
+    ```
+
+    ステージングに追加する
+
+    ```
+    $ git add new_file.txt
+    warning: in the working copy of 'new_file.txt', LF will be replaced by CRLF the next time Git touches it
+    ```
+
+    リポジトリに登録する
+
+    ```
+    $ git commit -m 'add: feature2で追加'
+    [feature1 8d8a893] add: feature2で追加
+    1 file changed, 1 insertion(+)
+    ```
+
+1. `main`のブランチに移動する
+
+    ```
+    $ git switch main
+    Switched to branch 'main'
+    ```
+
+    `new_file.txt`のファイルの中身を確認する
+
+    ```
+    $ cat new_file.txt
+    新しく行を追加する
+    ```
+
+    ※`feature1`と`feature2`の追加した内容が`main`には適用されていないことが確認できる。このようにブランチを作成することによりお互いを干渉せずにバージョン管理を行うことができる。
+
